@@ -21,6 +21,7 @@ Settings (environment):
   FS42_DRM_CONNECTOR  the output to draw on (VGA-1, HDMI-A-1, ...; default: the first one connected)
   FS42_GAMMA          mpv's gamma, -100..100 (a CRT often wants a little, like 10)
   FS42_HWDEC          auto-safe (default: the graphics chip decodes video when it can) or no (the CPU does)
+  FS42_MONO           1: the sound in mono, the same from both speakers (for a mono TV or RF modulator)
   FS42_PLAYER_NAME    the name the server's Status page shows (default: the host name)
   FS42_SYNC_SECONDS   how often to look for changes (default 60)
 The screen, banner and sync settings can also be set for this player on the server's Settings page: the server sends
@@ -89,6 +90,9 @@ def mpv_conf(scr, env=None, x11=False):
     env = os.environ if env is None else env
     common = [f"profile={scr['mpv_profile']}", f"hwdec={env.get('FS42_HWDEC') or 'auto-safe'}", "sid=no", "sub-auto=no", "cursor-autohide=always",
               f"gamma={int(env.get('FS42_GAMMA', '0') or 0)}"]
+    if env.get("FS42_MONO", "").lower() in ("1", "true", "yes", "on"):
+        # every layout (5.1 too) mixed to one channel, then that one copied to both speakers at full level
+        common.append("af=lavfi=[aformat=channel_layouts=mono,pan=stereo|c0=c0|c1=c0]")
     if x11:
         return "\n".join(["vo=gpu", "gpu-context=x11egl", "fullscreen=yes"] + common) + "\n"
     lines = ["vo=gpu", "gpu-context=drm", f"drm-mode={scr['drm_mode']}"] + common

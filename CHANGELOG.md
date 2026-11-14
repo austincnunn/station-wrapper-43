@@ -6,6 +6,9 @@ Work in progress is kept under *Unreleased* and moves to a version heading when 
 ## [Unreleased]
 
 ### Added
+- **Mono sound on a player PC.** `FS42_MONO=1` (or Settings > Players, Screen) has mpv mix every channel's sound to
+  one, 5.1 included, and play it from both speakers: for a mono TV or an RF modulator that takes only one side. The
+  player does it, so share files and the server's streams alike, with no extra work on the server. Off by default.
 - **Snow or a rolling picture while a channel comes in.** On a player PC, `FS42_CHANGE_COVER=snow` (or Settings >
   Players, Banner) fills the second or two between a channel change and the new channel's first picture with an empty
   channel's snow, `roll` with the last picture rolling, as a TV that has lost its vertical hold, and `both` with the

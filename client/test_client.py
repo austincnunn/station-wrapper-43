@@ -211,6 +211,9 @@ class Screen(unittest.TestCase):
         for line in ("vo=gpu", "gpu-context=drm", "drm-connector=VGA-1", "profile=fast", "gamma=10", "sid=no", "hwdec=auto-safe"):
             self.assertIn(line + "\n", conf)
         self.assertIn("hwdec=no\n", client.mpv_conf(client.screen({}), {"FS42_HWDEC": "no"}))     # the CPU decodes
+        self.assertNotIn("af=", conf)
+        self.assertIn("af=lavfi=[aformat=channel_layouts=mono,pan=stereo|c0=c0|c1=c0]\n",
+                      client.mpv_conf(client.screen({}), {"FS42_MONO": "1"}))                     # one mix, both speakers
 
 
 class WebStations(unittest.TestCase):
