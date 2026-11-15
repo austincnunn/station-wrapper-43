@@ -114,6 +114,11 @@ Work in progress is kept under *Unreleased* and moves to a version heading when 
   `docker volume rm` clears them). The compose file pulls `ghcr.io/austincnunn/station-wrapper-43:latest`.
 
 ### Fixed
+- **A player PC no longer ends up with two players after a settings change.** Saving a setting on Settings > Players
+  that restarts the player left the old FieldStation42 and its mpv running beside the new one: the two fought over the
+  screen and the sound card (stutter, "Device or resource busy"). `client/player.sh` now stops FieldStation42's process
+  group (and X) when it is stopped, and its group kill no longer passes `--`, which the container's `sh` (dash) took for
+  the number and so killed nothing.
 - **A write to the schedule cut off by a stop could take every channel down.** The container stopping (or a service
   being killed) in the middle of a write to the schedule database leaves its undo journal behind, and until something
   that may write opens the database, the tuner's every read failed with "attempt to write a readonly database": no

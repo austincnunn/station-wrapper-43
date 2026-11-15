@@ -45,6 +45,12 @@ stop_x() {
   sleep 1
 }
 
+# Stopped itself (the supervisor restarts the player for new settings): FieldStation42's own process group (mpv, the
+# browser) and X go too. Without this the old player kept running beside the new one, and the two fought over the screen
+# and the sound card.
+pid=
+trap '[ -n "$pid" ] && kill -TERM -"$pid" 2>/dev/null; stop_x; exit 0' TERM INT
+
 while true; do
   while [ ! -e runtime/client_ready ]; do sleep 2; done
   set -- $(python3 /opt/client/client.py --display)
@@ -61,6 +67,6 @@ while true; do
   setsid python3 field_player.py &
   pid=$!
   wait $pid
-  kill -TERM -- -$pid 2>/dev/null
+  kill -TERM -$pid 2>/dev/null      # dash: no "--" (it takes it for the number and kills nothing)
   sleep 1
 done
