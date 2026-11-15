@@ -49,7 +49,7 @@ stop_x() {
 # browser) and X go too. Without this the old player kept running beside the new one, and the two fought over the screen
 # and the sound card.
 pid=
-trap '[ -n "$pid" ] && kill -TERM -"$pid" 2>/dev/null; stop_x; exit 0' TERM INT
+trap '[ -n "$pid" ] && kill -TERM -"$pid" 2>/dev/null; stop_x; exit 143' TERM INT      # 143 = killed by TERM: the supervisor still restarts a player stopped by anyone else
 
 while true; do
   while [ ! -e runtime/client_ready ]; do sleep 2; done
